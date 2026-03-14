@@ -1,0 +1,35 @@
+<svg width="920" height="1180" viewBox="0 0 920 1180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="920" height="1180" rx="48" fill="#12171D"/>
+  <rect x="24" y="24" width="872" height="1132" rx="36" fill="url(#bg)"/>
+  <path d="M235 129H685" stroke="#C3A26C" stroke-opacity=".4" stroke-width="2"/>
+  <path d="M235 1051H685" stroke="#C3A26C" stroke-opacity=".3" stroke-width="2"/>
+  <circle cx="460" cy="410" r="168" fill="url(#halo)" fill-opacity=".7"/>
+  <path d="M461 274C563 274 648 352 648 468C648 522 633 580 604 620C577 657 567 688 567 731V811C567 830 555 844 531 851C505 859 481 864 443 864C408 864 380 859 354 851C329 843 318 830 318 811V731C318 686 307 657 281 619C254 580 239 522 239 465C239 352 324 274 461 274Z" fill="url(#figure)" stroke="#ECE4D9" stroke-opacity=".88" stroke-width="5"/>
+  <path d="M392 482C413 463 437 454 462 454C487 454 511 463 532 482" stroke="#F4EEE6" stroke-opacity=".92" stroke-width="5" stroke-linecap="round"/>
+  <path d="M402 580C418 596 438 604 461 604C484 604 504 596 520 580" stroke="#F4EEE6" stroke-opacity=".92" stroke-width="5" stroke-linecap="round"/>
+  <path d="M375 376C390 334 419 313 462 313C506 313 536 334 548 376" stroke="#F4EEE6" stroke-opacity=".92" stroke-width="5" stroke-linecap="round"/>
+  <path d="M305 890C354 929 406 949 461 949C516 949 569 929 619 890" stroke="#C3A26C" stroke-opacity=".6" stroke-width="4" stroke-linecap="round"/>
+  <rect x="88" y="94" width="185" height="62" rx="31" fill="#11161C" fill-opacity=".7" stroke="#ECE4D9" stroke-opacity=".12"/>
+  <text x="130" y="132" fill="#ECE4D9" fill-opacity=".7" font-size="18" letter-spacing="6">HEATH DDS</text>
+  <rect x="650" y="954" width="164" height="126" rx="24" fill="#0E1218" fill-opacity=".72" stroke="#ECE4D9" stroke-opacity=".12"/>
+  <text x="686" y="998" fill="#C3A26C" font-size="16" letter-spacing="4">RESTORE</text>
+  <text x="686" y="1037" fill="#ECE4D9" fill-opacity=".82" font-size="22">Function</text>
+  <text x="686" y="1068" fill="#ECE4D9" fill-opacity=".44" font-size="18">Aesthetics</text>
+  <defs>
+    <linearGradient id="bg" x1="460" y1="24" x2="460" y2="1156" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#161C23"/>
+      <stop offset=".5" stop-color="#11161C"/>
+      <stop offset="1" stop-color="#0C1015"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(460 410) rotate(90) scale(224)">
+      <stop stop-color="#C3A26C"/>
+      <stop offset=".75" stop-color="#C3A26C" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#C3A26C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="figure" x1="461" y1="274" x2="461" y2="864" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D6B17A" stop-opacity=".32"/>
+      <stop offset=".4" stop-color="#EDE6DC" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#5B6674" stop-opacity=".2"/>
+    </linearGradient>
+  </defs>
+</svg>

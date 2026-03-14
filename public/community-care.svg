@@ -1,0 +1,21 @@
+<svg width="920" height="760" viewBox="0 0 920 760" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="920" height="760" rx="38" fill="#E8DED1"/>
+  <rect x="24" y="24" width="872" height="712" rx="30" fill="url(#bg)"/>
+  <circle cx="280" cy="306" r="180" fill="#C3A26C" fill-opacity=".18"/>
+  <circle cx="652" cy="498" r="162" fill="#F5F1EB" fill-opacity=".56"/>
+  <path d="M247 444C247 391 287 352 336 352C384 352 424 391 424 444V518C424 529 417 538 404 543C390 548 376 551 359 551C341 551 327 548 313 543C300 538 293 529 293 518V444C293 414 313 394 336 394C358 394 378 414 378 444V502" fill="#0F1318" fill-opacity=".72"/>
+  <path d="M477 474C477 422 516 383 565 383C614 383 653 422 653 474V550C653 560 647 569 634 574C620 579 607 582 589 582C571 582 557 579 543 574C530 569 523 560 523 550V474C523 444 543 425 565 425C587 425 607 444 607 474V533" fill="#0F1318" fill-opacity=".56"/>
+  <path d="M380 494C415 531 462 551 515 551C566 551 612 531 649 494" stroke="#C3A26C" stroke-width="6" stroke-linecap="round"/>
+  <rect x="84" y="92" width="236" height="74" rx="37" fill="#FFFFFF" fill-opacity=".56" stroke="#0F1318" stroke-opacity=".08"/>
+  <text x="132" y="138" fill="#0F1318" fill-opacity=".68" font-size="22" letter-spacing="6">COMMUNITY</text>
+  <rect x="618" y="114" width="184" height="132" rx="26" fill="#FFFFFF" fill-opacity=".5" stroke="#0F1318" stroke-opacity=".08"/>
+  <text x="653" y="159" fill="#927246" font-size="18" letter-spacing="4">CARE</text>
+  <text x="653" y="196" fill="#0F1318" fill-opacity=".84" font-size="26">Essential access</text>
+  <text x="653" y="226" fill="#0F1318" fill-opacity=".42" font-size="18">Structured with dignity</text>
+  <defs>
+    <linearGradient id="bg" x1="460" y1="24" x2="460" y2="736" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EFE7DC"/>
+      <stop offset="1" stop-color="#E5D9C9"/>
+    </linearGradient>
+  </defs>
+</svg>

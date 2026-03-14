@@ -1,0 +1,27 @@
+<svg width="920" height="760" viewBox="0 0 920 760" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="920" height="760" rx="38" fill="#0F1318"/>
+  <rect x="20" y="20" width="880" height="720" rx="28" fill="#151B22"/>
+  <g opacity=".12">
+    <path d="M100 80H820" stroke="#ECE4D9"/>
+    <path d="M100 200H820" stroke="#ECE4D9"/>
+    <path d="M100 320H820" stroke="#ECE4D9"/>
+    <path d="M100 440H820" stroke="#ECE4D9"/>
+    <path d="M100 560H820" stroke="#ECE4D9"/>
+    <path d="M100 680H820" stroke="#ECE4D9"/>
+    <path d="M120 60V700" stroke="#ECE4D9"/>
+    <path d="M280 60V700" stroke="#ECE4D9"/>
+    <path d="M440 60V700" stroke="#ECE4D9"/>
+    <path d="M600 60V700" stroke="#ECE4D9"/>
+    <path d="M760 60V700" stroke="#ECE4D9"/>
+  </g>
+  <path d="M130 420C171 370 208 345 260 345C308 345 350 381 390 381C434 381 480 320 540 320C598 320 638 366 690 366C738 366 773 333 806 300" stroke="#C3A26C" stroke-width="6" stroke-linecap="round"/>
+  <path d="M130 520C182 476 232 454 280 454C334 454 376 492 427 492C482 492 529 430 582 430C628 430 672 460 722 460C753 460 778 447 806 428" stroke="#ECE4D9" stroke-opacity=".75" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="390" cy="381" r="14" fill="#C3A26C"/>
+  <circle cx="582" cy="430" r="11" fill="#ECE4D9"/>
+  <rect x="116" y="93" width="214" height="74" rx="37" fill="#0E1217" stroke="#ECE4D9" stroke-opacity=".12"/>
+  <text x="157" y="138" fill="#ECE4D9" fill-opacity=".72" font-size="22" letter-spacing="6">CASE STUDY</text>
+  <rect x="607" y="106" width="208" height="144" rx="28" fill="#0E1217" stroke="#ECE4D9" stroke-opacity=".12"/>
+  <text x="649" y="153" fill="#C3A26C" font-size="18" letter-spacing="4">RHYTHM</text>
+  <text x="649" y="191" fill="#ECE4D9" fill-opacity=".84" font-size="26">Function first</text>
+  <text x="649" y="225" fill="#ECE4D9" fill-opacity=".48" font-size="20">Aesthetic restraint</text>
+</svg>
