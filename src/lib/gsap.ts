@@ -1,13 +1,23 @@
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+"use client";
 
-let registered = false;
+type GsapBundle = {
+  gsap: (typeof import("gsap"))["default"];
+  ScrollTrigger: (typeof import("gsap/ScrollTrigger"))["ScrollTrigger"];
+};
 
-export function getGsap() {
-  if (!registered) {
-    gsap.registerPlugin(ScrollTrigger);
-    registered = true;
+let bundlePromise: Promise<GsapBundle> | null = null;
+
+export async function getGsap(): Promise<GsapBundle> {
+  if (!bundlePromise) {
+    bundlePromise = Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(
+      ([gsapModule, scrollTriggerModule]) => {
+        const gsap = gsapModule.default;
+        const { ScrollTrigger } = scrollTriggerModule;
+        gsap.registerPlugin(ScrollTrigger);
+        return { gsap, ScrollTrigger };
+      },
+    );
   }
 
-  return { gsap, ScrollTrigger };
+  return bundlePromise;
 }

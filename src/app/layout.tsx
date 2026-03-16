@@ -14,12 +14,13 @@ const displayFont = Cormorant_Garamond({
   subsets: ["latin"],
   display: "swap",
   weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
   title: "Heath Hendrickson, DDS",
   description:
-    "A premium, custom-crafted homepage for Heath Hendrickson, DDS.",
+    "A cinematic authority platform for Heath Hendrickson, DDS, centered on dentist training, wisdom teeth care, and freedom through mastery.",
 };
 
 export default function RootLayout({

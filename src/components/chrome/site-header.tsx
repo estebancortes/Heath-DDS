@@ -13,7 +13,7 @@ export function SiteHeader() {
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 24);
+    const handleScroll = () => setIsScrolled(window.scrollY > 18);
 
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -23,6 +23,7 @@ export function SiteHeader() {
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
+
     return () => {
       document.body.style.overflow = "";
     };
@@ -31,23 +32,23 @@ export function SiteHeader() {
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 md:px-6">
-        <Container className="max-w-[88rem] px-0">
+        <Container className="max-w-[90rem] px-0">
           <div
             className={cn(
-              "flex items-center justify-between rounded-full border border-white/12 bg-[rgba(15,17,20,0.55)] px-4 py-3 text-ivory backdrop-blur-xl transition-all duration-300 md:px-6",
-              isScrolled && "border-white/18 bg-[rgba(15,17,20,0.72)] shadow-[0_18px_48px_rgba(15,17,20,0.2)]",
+              "flex items-center justify-between rounded-full border border-white/10 bg-[rgba(8,10,13,0.54)] px-4 py-3 text-ivory backdrop-blur-xl transition-all duration-300 md:px-6",
+              isScrolled && "border-white/14 bg-[rgba(8,10,13,0.76)] shadow-[0_20px_52px_rgba(8,10,13,0.26)]",
             )}
           >
             <Link href="/" aria-label="Heath Hendrickson home">
               <LogoMark className="text-ivory" />
             </Link>
 
-            <nav className="hidden items-center gap-7 md:flex">
+            <nav className="hidden items-center gap-6 lg:flex">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="group relative text-xs font-semibold uppercase tracking-[0.24em] text-white/72 transition-colors hover:text-white"
+                  className="group relative text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-white/70 transition-colors hover:text-white"
                 >
                   {link.label}
                   <span className="absolute -bottom-2 left-0 h-px w-full origin-left scale-x-0 bg-bronze transition-transform duration-300 group-hover:scale-x-100" />
@@ -56,8 +57,11 @@ export function SiteHeader() {
             </nav>
 
             <div className="hidden md:block">
-              <ButtonLink href="#cta" className="px-5 py-2.5 text-[0.7rem] shadow-[0_16px_40px_rgba(245,241,235,0.12)]">
-                Request Consultation
+              <ButtonLink
+                href="/contact?intent=training"
+                className="px-5 py-2.5 text-[0.66rem] shadow-[0_16px_40px_rgba(244,239,231,0.12)]"
+              >
+                Apply for Training
               </ButtonLink>
             </div>
 
@@ -98,7 +102,7 @@ export function SiteHeader() {
         id="mobile-menu"
         data-lenis-prevent
         className={cn(
-          "fixed inset-0 z-40 bg-[rgba(15,17,20,0.92)] px-6 pb-10 pt-28 text-ivory transition-all duration-300 md:hidden",
+          "fixed inset-0 z-40 bg-[rgba(8,10,13,0.94)] px-6 pb-10 pt-28 text-ivory transition-all duration-300 md:hidden",
           menuOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0",
         )}
       >
@@ -107,14 +111,19 @@ export function SiteHeader() {
             <Link
               key={link.href}
               href={link.href}
-              className="rounded-[1.5rem] border border-white/10 px-5 py-4 font-display text-3xl shadow-[0_16px_44px_rgba(0,0,0,0.18)]"
+              className="rounded-[1.5rem] border border-white/10 px-5 py-4 font-display text-[1.75rem] leading-none shadow-[0_16px_44px_rgba(0,0,0,0.18)]"
               onClick={() => setMenuOpen(false)}
             >
               {link.label}
             </Link>
           ))}
-          <ButtonLink href="#cta" className="mt-4 justify-center" onClick={() => setMenuOpen(false)}>
-            Request Consultation
+
+          <ButtonLink
+            href="/contact?intent=training"
+            className="mt-4 justify-center"
+            onClick={() => setMenuOpen(false)}
+          >
+            Apply for Training
           </ButtonLink>
         </nav>
       </div>

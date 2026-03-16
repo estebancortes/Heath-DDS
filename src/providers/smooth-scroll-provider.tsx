@@ -1,6 +1,5 @@
 "use client";
 
-import Lenis from "lenis";
 import { usePathname } from "next/navigation";
 import {
   createContext,
@@ -13,8 +12,15 @@ import {
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { getGsap } from "@/lib/gsap";
 
+type LenisInstance = {
+  raf: (time: number) => void;
+  on: (event: "scroll", callback: () => void) => void;
+  scrollTo: (target: number, options?: { immediate?: boolean }) => void;
+  destroy: () => void;
+};
+
 type SmoothScrollContextValue = {
-  lenis: Lenis | null;
+  lenis: LenisInstance | null;
 };
 
 const SmoothScrollContext = createContext<SmoothScrollContextValue>({
@@ -24,7 +30,7 @@ const SmoothScrollContext = createContext<SmoothScrollContextValue>({
 export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const prefersReducedMotion = usePrefersReducedMotion();
-  const [lenis, setLenis] = useState<Lenis | null>(null);
+  const [lenis, setLenis] = useState<LenisInstance | null>(null);
 
   useEffect(() => {
     if (prefersReducedMotion) {
@@ -32,36 +38,54 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
       return;
     }
 
-    const { gsap, ScrollTrigger } = getGsap();
-    const instance = new Lenis({
-      lerp: 0.085,
-      smoothWheel: true,
-      syncTouch: false,
-      wheelMultiplier: 0.9,
-      duration: 1.15,
-      anchors: {
-        offset: -96,
-      },
-    });
+    let cancelled = false;
+    let cleanup = () => {};
 
-    // GSAP drives the RAF so ScrollTrigger and Lenis share a single clock.
-    const update = (time: number) => {
-      instance.raf(time * 1000);
+    const init = async () => {
+      const [{ default: Lenis }, { gsap, ScrollTrigger }] = await Promise.all([
+        import("lenis"),
+        getGsap(),
+      ]);
+
+      if (cancelled) return;
+
+      const instance = new Lenis({
+        lerp: 0.085,
+        smoothWheel: true,
+        syncTouch: false,
+        wheelMultiplier: 0.9,
+        duration: 1.15,
+        anchors: {
+          offset: -96,
+        },
+      }) as LenisInstance;
+
+      // GSAP drives the RAF so ScrollTrigger and Lenis share a single clock.
+      const update = (time: number) => {
+        instance.raf(time * 1000);
+      };
+      const refreshScroll = () => ScrollTrigger.refresh();
+
+      instance.on("scroll", ScrollTrigger.update);
+      gsap.ticker.add(update);
+      gsap.ticker.lagSmoothing(0);
+      window.addEventListener("load", refreshScroll);
+      requestAnimationFrame(refreshScroll);
+      setLenis(instance);
+
+      cleanup = () => {
+        gsap.ticker.remove(update);
+        window.removeEventListener("load", refreshScroll);
+        instance.destroy();
+        setLenis(null);
+      };
     };
-    const refreshScroll = () => ScrollTrigger.refresh();
 
-    instance.on("scroll", ScrollTrigger.update);
-    gsap.ticker.add(update);
-    gsap.ticker.lagSmoothing(0);
-    window.addEventListener("load", refreshScroll);
-    requestAnimationFrame(refreshScroll);
-    setLenis(instance);
+    void init();
 
     return () => {
-      gsap.ticker.remove(update);
-      window.removeEventListener("load", refreshScroll);
-      instance.destroy();
-      setLenis(null);
+      cancelled = true;
+      cleanup();
     };
   }, [prefersReducedMotion]);
 

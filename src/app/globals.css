@@ -4,16 +4,16 @@
 
 :root {
   color-scheme: light;
-  --ink: #0f1114;
-  --ivory: #f5f1eb;
-  --bone: #ede6dc;
-  --sand: #d7c7b2;
-  --smoke: #6d685f;
-  --ember: #1f2630;
-  --bronze: #b99663;
-  --gold-soft: #d8c3a2;
-  --line: rgba(15, 17, 20, 0.12);
-  --mist: rgba(255, 255, 255, 0.72);
+  --ink: #0c1014;
+  --ivory: #f4efe7;
+  --bone: #e8ddd0;
+  --sand: #ccb189;
+  --smoke: #666055;
+  --ember: #161d24;
+  --bronze: #a77c47;
+  --gold-soft: #d6c1a0;
+  --line: rgba(12, 16, 20, 0.12);
+  --mist: rgba(255, 255, 255, 0.7);
 }
 
 html {
@@ -23,15 +23,15 @@ html {
 body {
   min-height: 100vh;
   background:
-    radial-gradient(circle at top, rgba(185, 150, 99, 0.12), transparent 32%),
-    var(--ivory);
+    radial-gradient(circle at 22% 18%, rgba(167, 124, 71, 0.16), transparent 30%),
+    linear-gradient(180deg, #f4efe7 0%, #ece2d4 100%);
   color: var(--ink);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: rgba(185, 150, 99, 0.25);
+  background: rgba(167, 124, 71, 0.24);
 }
 
 html.lenis,
@@ -60,17 +60,34 @@ html.lenis body {
     @apply border-line;
   }
 
+  body {
+    @apply font-sans;
+  }
+
   a,
   button {
     @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze focus-visible:ring-offset-2 focus-visible:ring-offset-transparent;
   }
 
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+  }
+
   p {
-    @apply leading-7 text-smoke md:text-[1.05rem];
+    @apply leading-7 text-smoke md:text-[1.04rem];
   }
 }
 
 @layer utilities {
+  .bg-hero-light-field {
+    background:
+      radial-gradient(circle at 22% 18%, rgba(167, 124, 71, 0.16), transparent 30%),
+      linear-gradient(180deg, #f4efe7 0%, #ece2d4 100%);
+  }
+
   .text-balance {
     text-wrap: balance;
   }
@@ -85,12 +102,7 @@ html.lenis body {
     inset: 0 auto auto 0;
     width: 100%;
     height: 1px;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgba(185, 150, 99, 0.45),
-      transparent
-    );
+    background: linear-gradient(90deg, transparent, rgba(167, 124, 71, 0.45), transparent);
   }
 
   .grain {
@@ -100,7 +112,7 @@ html.lenis body {
     opacity: 0.12;
     background-image:
       radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.9) 0, transparent 22%),
-      radial-gradient(circle at 80% 0%, rgba(255, 255, 255, 0.4) 0, transparent 18%);
+      radial-gradient(circle at 80% 0%, rgba(255, 255, 255, 0.45) 0, transparent 18%);
     mix-blend-mode: overlay;
   }
 
@@ -116,12 +128,7 @@ html.lenis body {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      120deg,
-      transparent 10%,
-      rgba(255, 255, 255, 0.08) 32%,
-      transparent 48%
-    );
+    background: linear-gradient(120deg, transparent 10%, rgba(255, 255, 255, 0.08) 32%, transparent 48%);
     transform: translateX(-110%);
     transition: transform 0.8s ease;
     pointer-events: none;
@@ -136,7 +143,7 @@ html.lenis body {
     inset: 0;
     pointer-events: none;
     background:
-      radial-gradient(circle at center, transparent 42%, rgba(15, 17, 20, 0.26)),
-      linear-gradient(180deg, rgba(15, 17, 20, 0.12), rgba(15, 17, 20, 0.24));
+      radial-gradient(circle at center, transparent 42%, rgba(8, 10, 13, 0.28)),
+      linear-gradient(180deg, rgba(8, 10, 13, 0.1), rgba(8, 10, 13, 0.22));
   }
 }

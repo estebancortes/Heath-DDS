@@ -12,9 +12,13 @@
 
 # testing
 /coverage
+/test-results/
 
 # next.js
 /.next/
+/.next.bak.*/
+/.next.stale*/
+/.next.stale-*/
 /out/
 
 # production

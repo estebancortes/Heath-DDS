@@ -8,9 +8,9 @@ type SectionShellProps = {
 };
 
 const toneClasses = {
-  light: "bg-ivory text-ink",
+  light: "bg-transparent text-ink",
   dark: "bg-ink text-ivory",
-  sand: "bg-bone text-ink",
+  sand: "bg-transparent text-ink",
 };
 
 export function SectionShell({

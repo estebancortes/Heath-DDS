@@ -15,44 +15,58 @@ type RevealGroupProps = {
 export function RevealGroup({
   children,
   className,
-  stagger = 0.12,
-  y = 24,
+  stagger = 0.08,
+  y = 18,
 }: RevealGroupProps) {
   const ref = useRef<HTMLDivElement | null>(null);
   const prefersReducedMotion = usePrefersReducedMotion();
 
   useLayoutEffect(() => {
-    const root = ref.current;
-    if (!root) return;
+    let cancelled = false;
+    let cleanup = () => {};
 
-    const { gsap } = getGsap();
-    const items = Array.from(root.children);
+    const init = async () => {
+      const root = ref.current;
+      if (!root) return;
 
-    if (prefersReducedMotion || items.length === 0) {
-      gsap.set(items, { autoAlpha: 1, y: 0 });
-      return;
-    }
+      const { gsap } = await getGsap();
+      if (cancelled) return;
 
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        items,
-        { autoAlpha: 0, y },
-        {
-          autoAlpha: 1,
-          y: 0,
-          duration: 0.95,
-          ease: "power3.out",
-          stagger,
-          scrollTrigger: {
-            trigger: root,
-            start: "top 84%",
-            once: true,
+      const items = Array.from(root.children);
+
+      if (prefersReducedMotion || items.length === 0) {
+        gsap.set(items, { autoAlpha: 1, y: 0 });
+        return;
+      }
+
+      const ctx = gsap.context(() => {
+        gsap.fromTo(
+          items,
+          { autoAlpha: 0, y },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.72,
+            ease: "power3.out",
+            stagger,
+            scrollTrigger: {
+              trigger: root,
+              start: "top 88%",
+              once: true,
+            },
           },
-        },
-      );
-    }, root);
+        );
+      }, root);
 
-    return () => ctx.revert();
+      cleanup = () => ctx.revert();
+    };
+
+    void init();
+
+    return () => {
+      cancelled = true;
+      cleanup();
+    };
   }, [prefersReducedMotion, stagger, y]);
 
   return <div ref={ref} className={cn(className)}>{children}</div>;
