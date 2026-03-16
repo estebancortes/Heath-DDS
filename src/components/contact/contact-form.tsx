@@ -166,7 +166,7 @@ export function ContactForm({ intent }: ContactFormProps) {
           value={formState.details}
           onChange={(event) => handleFieldChange("details", event.target.value)}
           className="min-h-[10rem] rounded-[1.5rem] border border-white/12 bg-white/[0.04] px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-white/30 focus:border-bronze/70"
-          placeholder="A few clear details are enough."
+          placeholder=""
         />
       </label>
 
@@ -178,8 +178,6 @@ export function ContactForm({ intent }: ContactFormProps) {
         >
           {status === "submitting" ? "Sending..." : copy.submitLabel}
         </button>
-
-        <p className="text-sm text-white/52">A few clear details are enough.</p>
       </div>
 
       <div aria-live="polite" className="min-h-[1.5rem]">

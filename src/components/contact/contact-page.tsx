@@ -48,19 +48,6 @@ export function ContactPage({ intent }: ContactPageProps) {
                 );
               })}
             </div>
-
-            <div className="mt-10 grid gap-5 border-t border-line pt-8">
-              <p className="text-[0.62rem] font-semibold uppercase tracking-[0.28em] text-smoke">
-                What to include
-              </p>
-              <div className="grid gap-4">
-                {copy.checklist.map((item) => (
-                  <p key={item} className="border-t border-line pt-4 text-sm leading-7 text-ink/72">
-                    {item}
-                  </p>
-                ))}
-              </div>
-            </div>
           </div>
 
           <div className="rounded-[2rem] border border-white/10 bg-[#07090c] px-6 py-6 text-ivory shadow-[0_28px_84px_rgba(8,10,13,0.2)] md:px-8 md:py-8">

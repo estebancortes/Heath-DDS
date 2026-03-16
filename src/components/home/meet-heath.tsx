@@ -1,6 +1,5 @@
 import { meetHeathContent } from "@/content/home";
 import { Reveal } from "@/components/motion/reveal";
-import { RevealGroup } from "@/components/motion/reveal-group";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import { EnvironmentalVideoScene } from "@/components/ui/environmental-video-scene";
@@ -74,17 +73,6 @@ export function MeetHeath() {
             {meetHeathContent.quote}
           </p>
         </div>
-
-        <RevealGroup className="grid gap-8 pt-12 md:grid-cols-3">
-          {meetHeathContent.highlights.map((item) => (
-            <article key={item.title} className="border-t border-line pt-5">
-              <p className="text-[0.62rem] font-semibold uppercase tracking-[0.3em] text-smoke">
-                {item.title}
-              </p>
-              <p className="mt-5 max-w-md text-sm leading-7 text-ink/76">{item.body}</p>
-            </article>
-          ))}
-        </RevealGroup>
       </Container>
     </SectionShell>
   );

@@ -45,16 +45,18 @@ export function FreeDentalProgram() {
           </Reveal>
         </div>
 
-        <RevealGroup className="grid gap-8 pt-12 md:grid-cols-3">
-          {freeDentalProgram.pillars.map((pillar) => (
-            <article key={pillar.title} className="border-t border-black/10 pt-5">
-              <p className="text-[0.62rem] font-semibold uppercase tracking-[0.3em] text-smoke">
-                {pillar.title}
-              </p>
-              <p className="mt-4 max-w-md text-sm leading-7 text-ink/74">{pillar.body}</p>
-            </article>
-          ))}
-        </RevealGroup>
+        {freeDentalProgram.pillars.length ? (
+          <RevealGroup className="grid gap-8 pt-12 md:grid-cols-3">
+            {freeDentalProgram.pillars.map((pillar) => (
+              <article key={pillar.title} className="border-t border-black/10 pt-5">
+                <p className="text-[0.62rem] font-semibold uppercase tracking-[0.3em] text-smoke">
+                  {pillar.title}
+                </p>
+                <p className="mt-4 max-w-md text-sm leading-7 text-ink/74">{pillar.body}</p>
+              </article>
+            ))}
+          </RevealGroup>
+        ) : null}
       </Container>
     </SectionShell>
   );

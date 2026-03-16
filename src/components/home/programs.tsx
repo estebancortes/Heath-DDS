@@ -76,9 +76,11 @@ export function Programs() {
               <h2 className="mt-6 max-w-sm font-display text-[2.8rem] leading-[0.94] tracking-[-0.04em] text-ivory md:text-[4.4rem]">
                 {programsIntro.title}
               </h2>
-              <p className="mt-6 max-w-sm text-white/62">
-                {programsIntro.description}
-              </p>
+              {programsIntro.description ? (
+                <p className="mt-6 max-w-sm text-white/62">
+                  {programsIntro.description}
+                </p>
+              ) : null}
             </Reveal>
           </div>
 
@@ -114,14 +116,13 @@ export function Programs() {
                           {program.title}
                         </h3>
                         <p className="mt-5 max-w-xl text-white/66">{program.description}</p>
-                        <p className="mt-6 max-w-xl text-sm leading-7 text-white/48">{program.note}</p>
+                        {program.note ? (
+                          <p className="mt-6 max-w-xl text-sm leading-7 text-white/48">{program.note}</p>
+                        ) : null}
                       </div>
 
                       <div className="border-l border-white/10 pl-6">
-                        <p className="text-[0.62rem] font-semibold uppercase tracking-[0.3em] text-sand">
-                          {program.media.label}
-                        </p>
-                        <div className="mt-5 space-y-3">
+                        <div className="space-y-3">
                           {program.points.map((point) => (
                             <p key={point} className="text-sm leading-7 text-white/70">
                               {point}
@@ -146,25 +147,22 @@ export function Programs() {
                       <h3 className="mt-4 max-w-xl font-display text-[2.2rem] leading-[1] tracking-[-0.035em] text-ivory md:text-[3.2rem]">
                         {program.title}
                       </h3>
-                      <p className="mt-5 max-w-xl text-white/66">{program.description}</p>
-                    </div>
+                        <p className="mt-5 max-w-xl text-white/66">{program.description}</p>
+                      </div>
 
                     <div className="grid gap-6 border-t border-white/10 pt-6 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
-                      <p className="font-display text-[1.8rem] leading-[1.02] tracking-[-0.03em] text-white/90 md:text-[2.3rem]">
-                        {program.note}
-                      </p>
-
-                      <div>
-                        <p className="text-[0.62rem] font-semibold uppercase tracking-[0.3em] text-sand">
-                          In practice
+                      {program.note ? (
+                        <p className="font-display text-[1.8rem] leading-[1.02] tracking-[-0.03em] text-white/90 md:text-[2.3rem]">
+                          {program.note}
                         </p>
-                        <div className="mt-5 space-y-3">
-                          {program.points.map((point) => (
-                            <p key={point} className="text-sm leading-7 text-white/70">
-                              {point}
-                            </p>
-                          ))}
-                        </div>
+                      ) : null}
+
+                      <div className="space-y-3">
+                        {program.points.map((point) => (
+                          <p key={point} className="text-sm leading-7 text-white/70">
+                            {point}
+                          </p>
+                        ))}
                       </div>
                     </div>
                   </div>

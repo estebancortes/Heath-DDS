@@ -84,7 +84,10 @@ export function AuthorityStats() {
 
       if (prefersReducedMotion) {
         assignFinalValues();
-        gsap.set([chars, description, cards], { autoAlpha: 1, y: 0, yPercent: 0 });
+        gsap.set([chars, cards], { autoAlpha: 1, y: 0, yPercent: 0 });
+        if (description) {
+          gsap.set(description, { autoAlpha: 1, y: 0, yPercent: 0 });
+        }
         return;
       }
 
@@ -95,7 +98,9 @@ export function AuthorityStats() {
           autoAlpha: 0,
           yPercent: 70,
         });
-        gsap.set(description, { autoAlpha: 0, y: 18 });
+        if (description) {
+          gsap.set(description, { autoAlpha: 0, y: 18 });
+        }
         gsap.set(cards, { autoAlpha: 0, y: 24 });
 
         const timeline = gsap.timeline({
@@ -107,14 +112,15 @@ export function AuthorityStats() {
           },
         });
 
-        timeline
-          .to(chars, {
-            autoAlpha: 1,
-            yPercent: 0,
-            duration: 0.72,
-            stagger: 0.014,
-          })
-          .to(
+        timeline.to(chars, {
+          autoAlpha: 1,
+          yPercent: 0,
+          duration: 0.72,
+          stagger: 0.014,
+        });
+
+        if (description) {
+          timeline.to(
             description,
             {
               autoAlpha: 1,
@@ -122,17 +128,19 @@ export function AuthorityStats() {
               duration: 0.8,
             },
             0.22,
-          )
-          .to(
-            cards,
-            {
-              autoAlpha: 1,
-              y: 0,
-              duration: 0.85,
-              stagger: 0.08,
-            },
-            0.32,
           );
+        }
+
+        timeline.to(
+          cards,
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.85,
+            stagger: 0.08,
+          },
+          0.32,
+        );
 
         valueRefs.current.forEach((element, index) => {
           if (!element) return;
@@ -182,15 +190,14 @@ export function AuthorityStats() {
           className="grid gap-6 border-y border-line py-10 md:gap-8 md:py-12 lg:grid-cols-[1.18fr_repeat(3,minmax(0,1fr))] lg:items-end"
         >
           <div className="pr-4">
-            <p className="text-[0.65rem] font-semibold uppercase tracking-[0.32em] text-smoke">
-              {authorityIntro.eyebrow}
-            </p>
             <h2 className="mt-4 max-w-3xl font-display text-[2.8rem] leading-[0.92] tracking-[-0.045em] text-ink md:text-[4.6rem]">
               {renderAnimatedTitle(authorityIntro.title)}
             </h2>
-            <p data-authority-description className="mt-5 max-w-md text-ink/68">
-              {authorityIntro.description}
-            </p>
+            {authorityIntro.description ? (
+              <p data-authority-description className="mt-5 max-w-md text-ink/68">
+                {authorityIntro.description}
+              </p>
+            ) : null}
           </div>
 
           {authorityStats.map((stat, index) => (
@@ -211,7 +218,9 @@ export function AuthorityStats() {
               <p className="mt-4 text-[0.62rem] font-semibold uppercase tracking-[0.3em] text-ink">
                 {stat.label}
               </p>
-              <p className="mt-3 max-w-[16rem] text-sm leading-7 text-ink/68">{stat.description}</p>
+              {stat.description ? (
+                <p className="mt-3 max-w-[16rem] text-sm leading-7 text-ink/68">{stat.description}</p>
+              ) : null}
             </article>
           ))}
         </div>

@@ -7,9 +7,9 @@ export const navLinks = [
 
 export const heroContent = {
   eyebrow: "Heath Hendrickson, DDS",
-  titleLines: ["Master wisdom teeth surgery", "inside real clinical flow."],
+  titleLines: ["Hands-On Surgical Training", "for Dentists"],
   description:
-    "Heath teaches wisdom teeth surgery and IV sedation in the pace, pressure, and judgment of real patient care.",
+    "Learn wisdom teeth surgery and IV sedation from Heath Hendrickson in real patient settings built to carry back into practice.",
   primaryLabel: "Explore Training",
   primaryHref: "/contact?intent=training",
   secondaryLabel: "Wisdom Teeth Care",
@@ -23,27 +23,25 @@ export const heroContent = {
 };
 
 export const authorityIntro = {
-  eyebrow: "Proof",
-  title: "Repetition changes judgment.",
-  description:
-    "Specialized volume shapes speed, calm, and trust.",
+  title: "Why Dentists Trust Heath.",
+  description: "",
 };
 
 export const authorityStats = [
   {
     value: "200,000+",
     label: "Wisdom teeth removed",
-    description: "Focused repetition in a wisdom-teeth-specific lane.",
+    description: "",
   },
   {
     value: "60,000+",
     label: "Sedations performed",
-    description: "Sedation trust built through real monitoring and protocol discipline.",
+    description: "",
   },
   {
     value: "4.9",
     label: "Google rating",
-    description: "Reviews repeatedly mention speed, communication, and trust.",
+    description: "",
   },
 ];
 
@@ -58,7 +56,7 @@ export const pathways = [
   {
     eyebrow: "02",
     title: "Wisdom Teeth Care",
-    description: "Focused wisdom teeth care with sedation experience and a direct path to treatment.",
+    description: "Focused wisdom teeth care with sedation experience.",
     linkLabel: "Care inquiry",
     href: "/contact?intent=care",
   },
@@ -73,25 +71,11 @@ export const pathways = [
 
 export const meetHeathContent = {
   eyebrow: "Meet Heath",
-  title: "He still treats, teaches, and lives what he talks about.",
+  title: "More Than a Surgeon. A Real Voice for Dentists.",
   quote: "Freedom through mastery.",
   paragraphs: [
     "Heath teaches in the same rhythm he practices: direct, current, and close to the real pace of surgery and sedation.",
     "Outside the operatory, family, training, skiing, and time away from the clinic keep the work grounded.",
-  ],
-  highlights: [
-    {
-      title: "Current work",
-      body: "He still treats patients, so the teaching stays current.",
-    },
-    {
-      title: "Perspective",
-      body: "The life around the clinic matters because steadiness carries into the operatory.",
-    },
-    {
-      title: "Why dentists respond",
-      body: "Dentists respond to training that feels practical, transferable, and close to real care.",
-    },
   ],
   primaryLabel: "Explore Mentorship",
   primaryHref: "/contact?intent=training",
@@ -107,9 +91,8 @@ export const meetHeathContent = {
 
 export const programsIntro = {
   eyebrow: "Dentist Training",
-  title: "Mentorship built around surgery, sedation, and real clinical transfer.",
-  description:
-    "Live-patient learning, disciplined systems, and skills that hold once dentists return to practice.",
+  title: "Hands-On Training in Wisdom Teeth Surgery and IV Sedation.",
+  description: "",
 };
 
 export const dentistPrograms = [
@@ -124,12 +107,11 @@ export const dentistPrograms = [
       "Case selection, pacing, and decision-making in real flow",
       "A clinical standard built around repetition rather than hype",
     ],
-    note: "Clearer judgment under real conditions.",
+    note: "",
     media: {
       videoSrc: "/media/heath-hands-on.mp4",
       posterSrc: "/media/heath-hands-on-poster.jpg",
       alt: "Heath Hendrickson teaching hands-on dentistry in a clinical setting.",
-      label: "Hands-on mentorship",
       objectPosition: "center center",
     },
   },
@@ -144,12 +126,11 @@ export const dentistPrograms = [
       "Team rhythm and communication inside live care",
       "Confidence that feels steadier than surface familiarity",
     ],
-    note: "Usable, disciplined sedation systems once dentists return to practice.",
+    note: "",
     media: {
       videoSrc: "/media/heath-western-surgical-sedation.mp4",
       posterSrc: "/media/heath-western-surgical-sedation-poster.jpg",
       alt: "Heath Hendrickson training dentists in IV sedation.",
-      label: "Sedation systems",
       objectPosition: "center center",
     },
   },
@@ -164,76 +145,42 @@ export const dentistPrograms = [
       "Scheduling, team flow, and follow-through",
       "Confidence that holds beyond the course weekend",
     ],
-    note: "A weekly surgical rhythm the team can support.",
+    note: "",
   },
 ];
 
 export const testimonialsContent = {
-  eyebrow: "Dentist Proof",
   title: "Dentists say the same things: clear teaching, safer systems, confidence that transfers.",
-  description: "Peer-to-peer proof, grounded in real names and real practice.",
   dentistQuotes: [
     {
-      eyebrow: "Peer respect",
       quote: "He made me feel like his equal, a colleague.",
       attribution: "Dr. Patricia Sharp",
       location: "Juneau, AK",
-      body:
-        "Heath comes through as peer-to-peer, down-to-earth, and clear without talking down to the room.",
     },
     {
-      eyebrow: "Sedation safety",
       quote: "If you want to learn the right and the safe way to give IV sedation... this is the course to take.",
       attribution: "Dr. Nelson Nunez",
       location: "Texarkana, TX",
-      body:
-        "The sedation feedback is blunt: safe, clear, and usable in real cases.",
     },
     {
-      eyebrow: "Immediate transfer",
       quote: "A lot of the cases you are sending out you can easily do yourself.",
       attribution: "Dr. Daniel Binkowski",
       location: "Story City, IA",
-      body:
-        "Dentists describe keeping more cases in-house and moving with more confidence after training.",
     },
   ],
   patientProof: {
-    eyebrow: "Patient Trust",
     quote: "They have the process down to a science.",
     attribution: "Doris Bertoch",
-    body:
-      "Parents describe quick appointments, clear instructions, and confidence that they can reach the team if questions come up.",
   },
-  verifiedSignals: ["4.9 Google rating", "Same-day wisdom teeth removal", "Free benefits check"],
+  verifiedSignals: ["4.9 Google rating", "Same-day wisdom teeth removal", "Lower cost than traditional offices"],
 };
 
 export const wisdomTeethCareTrust = {
   eyebrow: "Wisdom Teeth Care",
   title: "Focused wisdom teeth care with deep repetition, sedation experience, and a calmer patient path.",
-  description:
-    "Families describe quick appointments, clear instructions, and a process that feels organized from start to finish.",
-  proof: [
-    { value: "200,000+", label: "Wisdom teeth removed" },
-    { value: "60,000+", label: "Sedations performed" },
-  ],
-  pillars: [
-    {
-      title: "Focused wisdom teeth specialty",
-      body:
-        "This is a focused wisdom teeth practice, not a broad clinic menu.",
-    },
-    {
-      title: "Sedation and communication",
-      body:
-        "Clear explanations and calm sedation protocols matter before, during, and after treatment.",
-    },
-    {
-      title: "A more direct path",
-      body:
-        "A simpler route to treatment than the traditional referral chain.",
-    },
-  ],
+  description: "",
+  proof: [] as Array<{ value: string; label: string }>,
+  pillars: [] as Array<{ title: string; body: string }>,
   reviewQuote: "The appointments were quick and we felt that we could reach out with questions if something came up.",
   reviewAttribution: "Ashley Cutler",
   primaryLabel: "Ask About Care",
@@ -250,35 +197,18 @@ export const wisdomTeethCareTrust = {
 
 export const freeDentalProgram = {
   eyebrow: "Free Dental Program",
-  title: "Free dental care is part of the work.",
+  title: "Free dental care, delivered with the same clinical standard.",
   description:
-    "It creates access for people who need treatment and gives dentists a direct place to serve.",
+    "Treatment for people who need it. A way for dentists to serve.",
   primaryLabel: "Ask About Free Dental",
   primaryHref: "/contact?intent=free-dental",
-  pillars: [
-    {
-      title: "Access",
-      body:
-        "Care for people who may otherwise go without treatment.",
-    },
-    {
-      title: "Community events",
-      body:
-        "Treatment days are structured clinical events with real follow-through.",
-    },
-    {
-      title: "Volunteer route",
-      body:
-        "Volunteer dentists can step into meaningful service with real patient impact.",
-    },
-  ],
+  pillars: [] as Array<{ title: string; body: string }>,
 };
 
 export const faqIntro = {
   eyebrow: "FAQ",
-  title: "Straight answers.",
-  description:
-    "Training first, then care and free dental.",
+  title: "Frequently Asked Questions.",
+  description: "Answers about training, patient care, and free dental.",
 };
 
 export const faqItems = [
@@ -304,7 +234,7 @@ export const faqItems = [
     eyebrow: "For Patients",
     question: "What makes the patient-care side different?",
     answer:
-      "The care is specialized, efficient, and focused on wisdom teeth. The goal is a calmer, more direct process than a generic referral chain.",
+      "The care is specialized, efficient, and focused on wisdom teeth. It is a calmer, more direct process than a generic referral chain.",
   },
   {
     eyebrow: "For Patients",
@@ -316,15 +246,14 @@ export const faqItems = [
     eyebrow: "Free Dental",
     question: "What is the free dental initiative meant to do?",
     answer:
-      "It exists to provide real treatment for people in need and to keep service visible as part of the work.",
+      "It provides treatment for people in need and a place for dentists to serve.",
   },
 ];
 
 export const finalCta = {
   eyebrow: "Start here",
-  title: "Start with training.",
-  description:
-    "Dentists exploring surgery or IV sedation mentorship should start here. Patients seeking wisdom teeth care have a direct route as well.",
+  title: "Start Your Training With Heath.",
+  description: "Reach out about hands-on mentorship in wisdom teeth surgery and IV sedation, or contact the team about patient care.",
   primaryLabel: "Apply for Training",
   primaryHref: "/contact?intent=training",
   secondaryLabel: "Ask About Care",

@@ -32,9 +32,11 @@ export function WisdomTeethCareTrust() {
               </h2>
             </Reveal>
 
-            <Reveal delay={0.12}>
-              <p className="mt-6 max-w-xl text-ink/76">{wisdomTeethCareTrust.description}</p>
-            </Reveal>
+            {wisdomTeethCareTrust.description ? (
+              <Reveal delay={0.12}>
+                <p className="mt-6 max-w-xl text-ink/76">{wisdomTeethCareTrust.description}</p>
+              </Reveal>
+            ) : null}
 
             <Reveal delay={0.18}>
               <div className="mt-8 flex flex-col gap-4 sm:flex-row">
@@ -77,33 +79,39 @@ export function WisdomTeethCareTrust() {
           </p>
         </div>
 
-        <div className="grid gap-12 pt-12 lg:grid-cols-[0.34fr_0.66fr]">
-          <Reveal>
-            <div className="grid gap-px overflow-hidden rounded-[1.8rem] border border-line bg-line sm:grid-cols-2">
-              {wisdomTeethCareTrust.proof.map((item) => (
-                <div key={item.label} className="bg-[#efe5d7] px-5 py-6">
-                  <p className="font-display text-[3rem] leading-none tracking-[-0.04em] text-ink md:text-[4rem]">
-                    {item.value}
-                  </p>
-                  <p className="mt-4 text-[0.62rem] font-semibold uppercase tracking-[0.28em] text-smoke">
-                    {item.label}
-                  </p>
+        {wisdomTeethCareTrust.proof.length || wisdomTeethCareTrust.pillars.length ? (
+          <div className="grid gap-12 pt-12 lg:grid-cols-[0.34fr_0.66fr]">
+            {wisdomTeethCareTrust.proof.length ? (
+              <Reveal>
+                <div className="grid gap-px overflow-hidden rounded-[1.8rem] border border-line bg-line sm:grid-cols-2">
+                  {wisdomTeethCareTrust.proof.map((item) => (
+                    <div key={item.label} className="bg-[#efe5d7] px-5 py-6">
+                      <p className="font-display text-[3rem] leading-none tracking-[-0.04em] text-ink md:text-[4rem]">
+                        {item.value}
+                      </p>
+                      <p className="mt-4 text-[0.62rem] font-semibold uppercase tracking-[0.28em] text-smoke">
+                        {item.label}
+                      </p>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
-          </Reveal>
+              </Reveal>
+            ) : null}
 
-          <RevealGroup className="grid gap-6 md:grid-cols-3">
-            {wisdomTeethCareTrust.pillars.map((pillar) => (
-              <article key={pillar.title} className="border-t border-line pt-5">
-                <p className="text-[0.62rem] font-semibold uppercase tracking-[0.28em] text-smoke">
-                  {pillar.title}
-                </p>
-                <p className="mt-4 text-sm leading-7 text-ink/74">{pillar.body}</p>
-              </article>
-            ))}
-          </RevealGroup>
-        </div>
+            {wisdomTeethCareTrust.pillars.length ? (
+              <RevealGroup className="grid gap-6 md:grid-cols-3">
+                {wisdomTeethCareTrust.pillars.map((pillar) => (
+                  <article key={pillar.title} className="border-t border-line pt-5">
+                    <p className="text-[0.62rem] font-semibold uppercase tracking-[0.28em] text-smoke">
+                      {pillar.title}
+                    </p>
+                    <p className="mt-4 text-sm leading-7 text-ink/74">{pillar.body}</p>
+                  </article>
+                ))}
+              </RevealGroup>
+            ) : null}
+          </div>
+        ) : null}
       </Container>
     </SectionShell>
   );
