@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { HomeIntroProvider } from "@/providers/home-intro-provider";
 import { SmoothScrollProvider } from "@/providers/smooth-scroll-provider";
 import "./globals.css";
 
@@ -33,7 +34,11 @@ export default function RootLayout({
       <body
         className={`${bodyFont.variable} ${displayFont.variable} bg-ivory font-sans text-ink antialiased`}
       >
-        <SmoothScrollProvider>{children}</SmoothScrollProvider>
+        <HomeIntroProvider>
+          <SmoothScrollProvider>
+            <div id="site-shell">{children}</div>
+          </SmoothScrollProvider>
+        </HomeIntroProvider>
       </body>
     </html>
   );

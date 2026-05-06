@@ -4,6 +4,7 @@
 
 :root {
   color-scheme: light;
+  --site-menu-offset: min(78vw, 24rem);
   --ink: #0c1014;
   --ivory: #f4efe7;
   --bone: #e8ddd0;
@@ -28,6 +29,22 @@ body {
   color: var(--ink);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+}
+
+#site-shell {
+  position: relative;
+  min-height: 100vh;
+  z-index: 30;
+  transform-origin: left center;
+  transition:
+    transform 720ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 720ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+html[data-menu-open="true"] #site-shell {
+  transform: translate3d(var(--site-menu-offset), 0, 0);
+  box-shadow: -28px 0 80px rgba(0, 0, 0, 0.28);
 }
 
 ::selection {
@@ -105,6 +122,37 @@ html.lenis body {
     background: linear-gradient(90deg, transparent, rgba(167, 124, 71, 0.45), transparent);
   }
 
+  /*
+   * Smooth gradient bleed between sections.
+   * These render INSIDE the section (not outside),
+   * so overflow:hidden won't clip them.
+   * The top gradient fades FROM the adjacent light bg INTO the dark bg.
+   * The bottom gradient fades FROM the dark bg INTO the next light bg.
+   */
+  .fade-in-dark::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6rem;
+    background: linear-gradient(180deg, var(--ivory), var(--ink));
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .fade-out-dark::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 6rem;
+    background: linear-gradient(180deg, var(--ink), var(--ivory));
+    pointer-events: none;
+    z-index: 1;
+  }
+
   .grain {
     position: absolute;
     inset: 0;
@@ -145,5 +193,11 @@ html.lenis body {
     background:
       radial-gradient(circle at center, transparent 42%, rgba(8, 10, 13, 0.28)),
       linear-gradient(180deg, rgba(8, 10, 13, 0.1), rgba(8, 10, 13, 0.22));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #site-shell {
+    transition: none;
   }
 }

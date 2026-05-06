@@ -137,7 +137,7 @@ export function EnvironmentalVideoScene({
 
   return (
     <div ref={rootRef} className={cn("relative isolate overflow-hidden", className)}>
-      <div ref={backgroundRef} aria-hidden="true" className="absolute inset-0">
+      <div ref={backgroundRef} aria-hidden="true" className="absolute -inset-[3%]">
         <video
           ref={videoRef}
           muted

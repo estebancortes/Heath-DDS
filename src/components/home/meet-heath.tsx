@@ -1,79 +1,73 @@
+"use client";
+
 import { meetHeathContent } from "@/content/home";
 import { Reveal } from "@/components/motion/reveal";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
-import { EnvironmentalVideoScene } from "@/components/ui/environmental-video-scene";
-import { SectionShell } from "@/components/ui/section-shell";
+import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 
 export function MeetHeath() {
+  const prefersReducedMotion = usePrefersReducedMotion();
+
   return (
-    <SectionShell id="about-heath" tone="light" className="section-divider overflow-hidden py-0">
-      <EnvironmentalVideoScene
-        videoSrc={meetHeathContent.media.videoSrc}
-        posterSrc={meetHeathContent.media.posterSrc}
-        alt={meetHeathContent.media.alt}
-        objectPosition={meetHeathContent.media.objectPosition}
-        tone="light"
-        className="min-h-[42rem] md:min-h-[46rem]"
-        contentClassName="h-full py-20 md:py-24 lg:py-28"
-      >
-        <Container className="grid h-full gap-10 lg:grid-cols-[0.58fr_0.42fr] lg:items-end">
-          <div className="max-w-2xl">
-            <Reveal>
-              <p className="text-[0.65rem] font-semibold uppercase tracking-[0.32em] text-smoke">
-                {meetHeathContent.eyebrow}
-              </p>
-            </Reveal>
+    <section
+      id="about-heath"
+      className="relative z-40 -mt-[100svh] min-h-[230svh] overflow-visible bg-[#07090c] py-0 text-ivory"
+    >
+      <div className="sticky top-0 min-h-[100svh] overflow-hidden">
+        <div className="absolute inset-0 bg-[#07090c]" aria-hidden="true">
+          <video
+            autoPlay={!prefersReducedMotion}
+            loop={!prefersReducedMotion}
+            muted
+            playsInline
+            preload="auto"
+            poster={meetHeathContent.media.posterSrc}
+            className="h-full w-full object-cover"
+            style={{ filter: "brightness(0.56) saturate(0.82)", objectPosition: meetHeathContent.media.objectPosition }}
+            aria-hidden="true"
+            role="presentation"
+          >
+            <source src={meetHeathContent.media.videoSrc} type="video/mp4" />
+          </video>
+        </div>
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(7,9,12,0.92)_0%,rgba(7,9,12,0.72)_42%,rgba(7,9,12,0.42)_72%,rgba(7,9,12,0.86)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,9,12,0.86)_0%,rgba(7,9,12,0.24)_44%,rgba(7,9,12,0.92)_100%)]" />
+
+        <Container className="relative z-10 flex min-h-[100svh] items-center py-16 md:py-20">
+          <div className="w-full max-w-4xl border-y border-white/14 py-12 md:py-16">
+            {meetHeathContent.eyebrow ? (
+              <Reveal>
+                <p className="text-[0.65rem] font-bold uppercase tracking-[0.32em] text-sand">
+                  {meetHeathContent.eyebrow}
+                </p>
+              </Reveal>
+            ) : null}
 
             <Reveal delay={0.06}>
-              <h2 className="mt-5 max-w-3xl font-display text-[3rem] leading-[0.92] tracking-[-0.045em] text-ink md:text-[5rem]">
+              <h2 className="max-w-4xl font-display text-[3rem] leading-[0.92] tracking-[-0.045em] text-ivory md:text-[5rem]">
                 {meetHeathContent.title}
               </h2>
             </Reveal>
 
             {meetHeathContent.paragraphs.map((paragraph, index) => (
               <Reveal key={paragraph} delay={0.12 + index * 0.06}>
-                <p className={index === 0 ? "mt-6 max-w-xl text-ink/76" : "mt-4 max-w-xl text-ink/76"}>
+                <p className="mt-8 max-w-[42rem] text-[1.05rem] font-semibold leading-8 text-white/84 md:text-[1.34rem] md:leading-10">
                   {paragraph}
                 </p>
               </Reveal>
             ))}
 
             <Reveal delay={0.24}>
-              <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-                <ButtonLink href={meetHeathContent.primaryHref} variant="dark">
+              <div className="mt-9">
+                <ButtonLink href={meetHeathContent.primaryHref}>
                   {meetHeathContent.primaryLabel}
-                </ButtonLink>
-                <ButtonLink href={meetHeathContent.secondaryHref} variant="secondary">
-                  {meetHeathContent.secondaryLabel}
                 </ButtonLink>
               </div>
             </Reveal>
           </div>
-
-          <div className="hidden justify-self-end lg:block">
-            <div className="max-w-[17rem] border-l border-white/12 pl-6 text-white/88">
-              <p className="text-[0.62rem] font-semibold uppercase tracking-[0.3em] text-sand">
-                Core idea
-              </p>
-              <p className="mt-4 font-display text-[2.6rem] leading-[0.95] tracking-[-0.04em]">
-                {meetHeathContent.quote}
-              </p>
-            </div>
-          </div>
         </Container>
-      </EnvironmentalVideoScene>
-
-      <Container className="py-8 md:py-10">
-        <div className="max-w-[18rem] border-l border-bronze/45 pl-5 lg:hidden">
-          <p className="text-[0.62rem] font-semibold uppercase tracking-[0.3em] text-smoke">
-            Core idea
-          </p>
-          <p className="mt-4 font-display text-[2.15rem] leading-tight text-ink">
-            {meetHeathContent.quote}
-          </p>
-        </div>
-      </Container>
-    </SectionShell>
+      </div>
+    </section>
   );
 }

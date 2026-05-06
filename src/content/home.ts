@@ -1,30 +1,30 @@
-export const navLinks = [
-  { href: "/#training", label: "Training" },
-  { href: "/#wisdom-teeth-care", label: "Wisdom Teeth Care" },
-  { href: "/#about-heath", label: "Meet Heath" },
-  { href: "/#free-dental", label: "Free Dental" },
-];
-
 export const heroContent = {
-  eyebrow: "Heath Hendrickson, DDS",
-  titleLines: ["Hands-On Surgical Training", "for Dentists"],
-  description:
-    "Learn wisdom teeth surgery and IV sedation from Heath Hendrickson in real patient settings built to carry back into practice.",
-  primaryLabel: "Explore Training",
-  primaryHref: "/contact?intent=training",
-  secondaryLabel: "Wisdom Teeth Care",
-  secondaryHref: "/contact?intent=care",
+  eyebrow: "Wisdom Teeth Surgeon • Educator • Mentor",
+  titleLines: ["Heath Hendrickson, DDS", "Dentistry with Purpose"],
+  description: "",
+  primaryLabel: "For Dentists",
+  primaryHref: "https://westernsurgicalandsedation.com",
+  secondaryLabel: "For Patients",
+  secondaryHref: "https://drwisdomteeth.com",
+  overlayPhrase:
+    "Heath's goal is to share the practices and resources that improved his physical and mental health — for professionals who need them.",
   media: {
-    videoSrc: "/media/heath-lecture.mp4",
-    posterSrc: "/media/heath-lecture-poster.jpg",
-    alt: "Heath Hendrickson lecturing and teaching dentists.",
-    objectPosition: "center top",
+    videoSrc: "/media/heaths-new-hero.mp4",
+    posterSrc: "/media/heaths-new-hero-poster.jpg",
+    alt: "Heath Hendrickson in clinical teaching footage.",
+    objectPosition: "center center",
   },
 };
 
 export const authorityIntro = {
-  title: "Why Dentists Trust Heath.",
-  description: "",
+  title: "Why dentist and patients trust Heath",
+  description:
+    "He's been in the same lane for 18 years: wisdom teeth surgery, sedation, teaching, and patient care. He still practices, still teaches, and his team still treats patients every single week.",
+  media: {
+    videoSrc: "/media/heath-3rd-page.mp4",
+    posterSrc: "/media/heath-3rd-page-poster.jpg",
+    objectPosition: "center center",
+  },
 };
 
 export const authorityStats = [
@@ -48,220 +48,82 @@ export const authorityStats = [
 export const pathways = [
   {
     eyebrow: "01",
-    title: "Training & Mentorship",
-    description: "Dentist training in wisdom teeth surgery and IV sedation.",
-    linkLabel: "Training inquiry",
-    href: "/contact?intent=training",
+    title: "For Dentists",
+    description: "Hands-on wisdom teeth surgery and IV sedation training, a clear path to adding six figures a year.",
+    linkLabel: "See training",
+    href: "https://westernsurgicalandsedation.com",
   },
   {
     eyebrow: "02",
-    title: "Wisdom Teeth Care",
-    description: "Focused wisdom teeth care with sedation experience.",
-    linkLabel: "Care inquiry",
-    href: "/contact?intent=care",
-  },
-  {
-    eyebrow: "03",
-    title: "Meet Heath",
-    description: "The surgeon, teacher, and life behind the work.",
-    linkLabel: "Read his story",
-    href: "/#about-heath",
+    title: "For Patients",
+    description: "All wisdom teeth removed in one visit with sedation included, for about half the price.",
+    linkLabel: "See patient care",
+    href: "https://drwisdomteeth.com",
   },
 ];
 
-export const meetHeathContent = {
-  eyebrow: "Meet Heath",
-  title: "More Than a Surgeon. A Real Voice for Dentists.",
-  quote: "Freedom through mastery.",
-  paragraphs: [
-    "Heath teaches in the same rhythm he practices: direct, current, and close to the real pace of surgery and sedation.",
-    "Outside the operatory, family, training, skiing, and time away from the clinic keep the work grounded.",
-  ],
-  primaryLabel: "Explore Mentorship",
-  primaryHref: "/contact?intent=training",
-  secondaryLabel: "Ask About Free Dental",
-  secondaryHref: "/contact?intent=free-dental",
+export const pathwaysScene = {
   media: {
-    videoSrc: "/media/heath-close-up.mp4",
-    posterSrc: "/media/heath-close-up-poster.jpg",
-    alt: "Close-up footage of Heath Hendrickson.",
-    objectPosition: "55% center",
-  },
-};
-
-export const programsIntro = {
-  eyebrow: "Dentist Training",
-  title: "Hands-On Training in Wisdom Teeth Surgery and IV Sedation.",
-  description: "",
-};
-
-export const dentistPrograms = [
-  {
-    number: "01",
-    eyebrow: "Wisdom teeth surgery",
-    title: "Live-patient surgical mentorship built around real repetition.",
-    description:
-      "For dentists who want more than lecture notes: real procedures, case judgment, efficiency, and surgical confidence that transfers back into practice.",
-    points: [
-      "Live-patient learning instead of theory alone",
-      "Case selection, pacing, and decision-making in real flow",
-      "A clinical standard built around repetition rather than hype",
-    ],
-    note: "",
-    media: {
-      videoSrc: "/media/heath-hands-on.mp4",
-      posterSrc: "/media/heath-hands-on-poster.jpg",
-      alt: "Heath Hendrickson teaching hands-on dentistry in a clinical setting.",
-      objectPosition: "center center",
-    },
-  },
-  {
-    number: "02",
-    eyebrow: "IV sedation",
-    title: "Sedation training taught as a disciplined system, not a checklist.",
-    description:
-      "Preparation, patient selection, monitoring, team communication, and calm execution under pressure.",
-    points: [
-      "Protocol-driven systems and monitoring habits",
-      "Team rhythm and communication inside live care",
-      "Confidence that feels steadier than surface familiarity",
-    ],
-    note: "",
-    media: {
-      videoSrc: "/media/heath-western-surgical-sedation.mp4",
-      posterSrc: "/media/heath-western-surgical-sedation-poster.jpg",
-      alt: "Heath Hendrickson training dentists in IV sedation.",
-      objectPosition: "center center",
-    },
-  },
-  {
-    number: "03",
-    eyebrow: "Practice integration",
-    title: "Bring surgery back into the weekly flow of the practice.",
-    description:
-      "For dentists ready to decide which cases to keep, how to schedule them well, and how to build team rhythm around the work.",
-    points: [
-      "Case selection and referral decisions",
-      "Scheduling, team flow, and follow-through",
-      "Confidence that holds beyond the course weekend",
-    ],
-    note: "",
-  },
-];
-
-export const testimonialsContent = {
-  title: "Dentists say the same things: clear teaching, safer systems, confidence that transfers.",
-  dentistQuotes: [
-    {
-      quote: "He made me feel like his equal, a colleague.",
-      attribution: "Dr. Patricia Sharp",
-      location: "Juneau, AK",
-    },
-    {
-      quote: "If you want to learn the right and the safe way to give IV sedation... this is the course to take.",
-      attribution: "Dr. Nelson Nunez",
-      location: "Texarkana, TX",
-    },
-    {
-      quote: "A lot of the cases you are sending out you can easily do yourself.",
-      attribution: "Dr. Daniel Binkowski",
-      location: "Story City, IA",
-    },
-  ],
-  patientProof: {
-    quote: "They have the process down to a science.",
-    attribution: "Doris Bertoch",
-  },
-  verifiedSignals: ["4.9 Google rating", "Same-day wisdom teeth removal", "Lower cost than traditional offices"],
-};
-
-export const wisdomTeethCareTrust = {
-  eyebrow: "Wisdom Teeth Care",
-  title: "Focused wisdom teeth care with deep repetition, sedation experience, and a calmer patient path.",
-  description: "",
-  proof: [] as Array<{ value: string; label: string }>,
-  pillars: [] as Array<{ title: string; body: string }>,
-  reviewQuote: "The appointments were quick and we felt that we could reach out with questions if something came up.",
-  reviewAttribution: "Ashley Cutler",
-  primaryLabel: "Ask About Care",
-  primaryHref: "/contact?intent=care",
-  secondaryLabel: "Read Patient FAQ",
-  secondaryHref: "/#faq",
-  media: {
-    videoSrc: "/media/heath-surgery.mp4",
-    posterSrc: "/media/heath-surgery-poster.jpg",
-    alt: "Heath Hendrickson performing wisdom teeth surgery.",
+    videoSrc: "/media/heaths-fourthpage.mp4",
+    posterSrc: "/media/heaths-fourthpage-poster.jpg",
     objectPosition: "center center",
   },
 };
 
-export const freeDentalProgram = {
-  eyebrow: "Free Dental Program",
-  title: "Free dental care, delivered with the same clinical standard.",
-  description:
-    "Treatment for people who need it. A way for dentists to serve.",
-  primaryLabel: "Ask About Free Dental",
-  primaryHref: "/contact?intent=free-dental",
-  pillars: [] as Array<{ title: string; body: string }>,
+export const meetHeathContent = {
+  eyebrow: "",
+  title: "What keeps him sharp after 18 years of practice",
+  quote: "",
+  paragraphs: [
+    "He has been through the seasons that break people — career doubt, personal struggles, the weight of building something while raising his family. Now, Heath wants to share the books, habits, and practices that helped him stay grounded through the hardest seasons, for any professional who could use them.",
+  ],
+  primaryLabel: "Go to Heath's Hub",
+  primaryHref: "/meet-heath",
+  media: {
+    videoSrc: "/media/meet-heath.mp4",
+    posterSrc: "/media/meet-heath-poster.jpg",
+    alt: "Footage of Heath Hendrickson.",
+    objectPosition: "center center",
+  },
 };
 
-export const faqIntro = {
-  eyebrow: "FAQ",
-  title: "Frequently Asked Questions.",
-  description: "Answers about training, patient care, and free dental.",
+export const testimonialsContent = {
+  title: "What dentists and patients say.",
+  dentistQuotes: [
+    {
+      quote: "He made me feel like his equal, a colleague. I traveled 3,000 miles to be here — do it. Don't wait.",
+      attribution: "Dr. Patricia Sharp",
+      location: "Juneau, AK",
+    },
+    {
+      quote: "A lot of the cases you are sending out you can easily do yourself. The first case after some instruction, I did in about half the time.",
+      attribution: "Dr. Daniel Binkowski",
+      location: "Story City, IA",
+    },
+    {
+      quote: "If you want to learn the right and safe way to give IV sedation, this is the course to take.",
+      attribution: "Dr. Nelson Nunez",
+      location: "Texarkana, TX",
+    },
+  ],
+  patientProof: {
+    quote: "They have the process down to a science. Professional, quick, and efficient.",
+    attribution: "Doris Bertoch",
+  },
+  verifiedSignals: [
+    "4.9 Google rating · 1,800+ reviews",
+    "Same-day removal · all four teeth",
+    "$1,099 all four with sedation",
+  ],
 };
-
-export const faqItems = [
-  {
-    eyebrow: "For Dentists",
-    question: "Who is the training built for?",
-    answer:
-      "It is built for dentists who want practical wisdom teeth surgery and IV sedation mentorship grounded in real procedures rather than theory alone.",
-  },
-  {
-    eyebrow: "For Dentists",
-    question: "Is the mentorship live-patient or lecture-based?",
-    answer:
-      "The emphasis is real clinical exposure where pacing, judgment, and patient care are actively happening. That live context is a core part of the value.",
-  },
-  {
-    eyebrow: "For Dentists",
-    question: "Why keep surgery and IV sedation together?",
-    answer:
-      "Wisdom teeth surgery and sedation are taught as connected parts of real patient care, not isolated skill buckets.",
-  },
-  {
-    eyebrow: "For Patients",
-    question: "What makes the patient-care side different?",
-    answer:
-      "The care is specialized, efficient, and focused on wisdom teeth. It is a calmer, more direct process than a generic referral chain.",
-  },
-  {
-    eyebrow: "For Patients",
-    question: "What do patients say about the experience?",
-    answer:
-      "The recurring themes are quick appointments, clear instructions, strong communication, and a level of trust that leads families to return and refer others.",
-  },
-  {
-    eyebrow: "Free Dental",
-    question: "What is the free dental initiative meant to do?",
-    answer:
-      "It provides treatment for people in need and a place for dentists to serve.",
-  },
-];
 
 export const finalCta = {
   eyebrow: "Start here",
-  title: "Start Your Training With Heath.",
-  description: "Reach out about hands-on mentorship in wisdom teeth surgery and IV sedation, or contact the team about patient care.",
-  primaryLabel: "Apply for Training",
-  primaryHref: "/contact?intent=training",
-  secondaryLabel: "Ask About Care",
-  secondaryHref: "/contact?intent=care",
-};
-
-export const footerContent = {
+  title: "Ready to stop referring? Ready to get treated?",
   description:
-    "Dentist training, wisdom teeth care, and the free dental mission.",
-  tagline: "Freedom through mastery",
+    "Whether you're a dentist looking to build real surgical skill, or a patient looking for affordable wisdom teeth care — start here.",
+  primaryLabel: "For Dentists",
+  primaryHref: "https://westernsurgicalandsedation.com",
+  secondaryLabel: "For Patients",
+  secondaryHref: "https://drwisdomteeth.com",
 };

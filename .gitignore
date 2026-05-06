@@ -16,6 +16,7 @@
 
 # next.js
 /.next/
+/.next.dev-reset-*/
 /.next.bak.*/
 /.next.stale*/
 /.next.stale-*/
@@ -27,6 +28,12 @@
 # misc
 .DS_Store
 *.pem
+*.docx
+*.mov
+*.skill
+CODEX-PROMPT-*.md
+Copywriting-Audit-and-Plan.md
+Website-Copywriting-Full.docx
 
 # debug
 npm-debug.log*

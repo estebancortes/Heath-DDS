@@ -3,7 +3,6 @@
 import { useLayoutEffect, useRef } from "react";
 import { authorityIntro, authorityStats } from "@/content/home";
 import { Container } from "@/components/ui/container";
-import { SectionShell } from "@/components/ui/section-shell";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { getGsap } from "@/lib/gsap";
 
@@ -56,6 +55,7 @@ function renderAnimatedTitle(title: string) {
 }
 
 export function AuthorityStats() {
+  const shellRef = useRef<HTMLElement | null>(null);
   const sectionRef = useRef<HTMLDivElement | null>(null);
   const valueRefs = useRef<Array<HTMLSpanElement | null>>([]);
   const prefersReducedMotion = usePrefersReducedMotion();
@@ -65,8 +65,9 @@ export function AuthorityStats() {
     let cleanup = () => {};
 
     const init = async () => {
+      const shell = shellRef.current;
       const section = sectionRef.current;
-      if (!section) return;
+      if (!shell || !section) return;
 
       const { gsap } = await getGsap();
       if (cancelled) return;
@@ -84,6 +85,7 @@ export function AuthorityStats() {
 
       if (prefersReducedMotion) {
         assignFinalValues();
+        gsap.set(shell, { autoAlpha: 1, y: 0 });
         gsap.set([chars, cards], { autoAlpha: 1, y: 0, yPercent: 0 });
         if (description) {
           gsap.set(description, { autoAlpha: 1, y: 0, yPercent: 0 });
@@ -93,6 +95,7 @@ export function AuthorityStats() {
 
       const ctx = gsap.context(() => {
         assignFinalValues();
+        gsap.set(shell, { autoAlpha: 1, y: 0 });
 
         gsap.set(chars, {
           autoAlpha: 0,
@@ -183,48 +186,93 @@ export function AuthorityStats() {
   }, [prefersReducedMotion]);
 
   return (
-    <SectionShell className="py-16 md:py-20">
-      <Container>
-        <div
-          ref={sectionRef}
-          className="grid gap-6 border-y border-line py-10 md:gap-8 md:py-12 lg:grid-cols-[1.18fr_repeat(3,minmax(0,1fr))] lg:items-end"
-        >
-          <div className="pr-4">
-            <h2 className="mt-4 max-w-3xl font-display text-[2.8rem] leading-[0.92] tracking-[-0.045em] text-ink md:text-[4.6rem]">
-              {renderAnimatedTitle(authorityIntro.title)}
-            </h2>
-            {authorityIntro.description ? (
-              <p data-authority-description className="mt-5 max-w-md text-ink/68">
-                {authorityIntro.description}
-              </p>
-            ) : null}
-          </div>
-
-          {authorityStats.map((stat, index) => (
-            <article
-              key={stat.label}
-              data-authority-card
-              className="border-t border-line pt-4 lg:border-t-0 lg:pt-0"
-            >
-              <p className="font-display text-[3rem] leading-none tracking-[-0.05em] text-ink md:text-[4.75rem]">
-                <span
-                  ref={(element) => {
-                    valueRefs.current[index] = element;
-                  }}
-                >
-                  {stat.value}
-                </span>
-              </p>
-              <p className="mt-4 text-[0.62rem] font-semibold uppercase tracking-[0.3em] text-ink">
-                {stat.label}
-              </p>
-              {stat.description ? (
-                <p className="mt-3 max-w-[16rem] text-sm leading-7 text-ink/68">{stat.description}</p>
-              ) : null}
-            </article>
-          ))}
+    <section
+      ref={shellRef}
+      className="bg-hero-light-field relative z-30 -mt-[100svh] min-h-[250svh] overflow-visible py-0 text-ink lg:bg-[#07090c] lg:text-ivory"
+    >
+      <div className="sticky top-0 min-h-[100svh] overflow-hidden py-8 md:py-20">
+        <div className="absolute inset-0 hidden bg-[#07090c] lg:block" aria-hidden="true">
+          <video
+            autoPlay={!prefersReducedMotion}
+            loop={!prefersReducedMotion}
+            muted
+            playsInline
+            preload="auto"
+            poster={authorityIntro.media.posterSrc}
+            className="h-full w-full object-cover"
+            style={{ objectPosition: authorityIntro.media.objectPosition }}
+            aria-hidden="true"
+            role="presentation"
+          >
+            <source src={authorityIntro.media.videoSrc} type="video/mp4" />
+          </video>
         </div>
-      </Container>
-    </SectionShell>
+        <div className="absolute inset-0 bg-hero-light-field lg:hidden" aria-hidden="true">
+          <div className="grain opacity-[0.04]" />
+        </div>
+        <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(7,9,12,0.86)_0%,rgba(7,9,12,0.62)_46%,rgba(7,9,12,0.82)_100%)] lg:block" />
+        <div className="absolute inset-0 hidden bg-[linear-gradient(180deg,rgba(7,9,12,0.82)_0%,rgba(7,9,12,0.28)_44%,rgba(7,9,12,0.9)_100%)] lg:block" />
+
+        <Container className="relative z-10 flex min-h-[100svh] items-start pt-[7svh] md:min-h-[calc(100svh-10rem)] md:items-center md:pt-0">
+          <div
+            ref={sectionRef}
+            className="grid w-full gap-6 border-t border-ink/14 pt-5 md:gap-16 md:border-y md:py-16 lg:gap-20 lg:border-white/18"
+          >
+            <div className="grid gap-4 lg:grid-cols-[minmax(0,0.95fr)_minmax(24rem,0.72fr)] lg:items-end lg:gap-16">
+              <h2 className="max-w-[38rem] font-display text-[2.75rem] leading-[0.91] tracking-[-0.035em] text-ink min-[390px]:text-[3rem] md:text-[5.2rem] lg:text-[5.85rem] lg:text-ivory">
+                <span className="lg:hidden">{authorityIntro.title}</span>
+                <span className="hidden lg:block">{renderAnimatedTitle(authorityIntro.title)}</span>
+              </h2>
+              {authorityIntro.description ? (
+                <p
+                  data-authority-description
+                  className="max-w-[38rem] text-[1.02rem] font-semibold leading-7 text-ink/72 min-[390px]:text-[1.08rem] md:text-[1.38rem] md:leading-10 lg:text-ivory/88"
+                >
+                  {authorityIntro.description}
+                </p>
+              ) : null}
+            </div>
+
+            <div className="grid gap-2 md:grid-cols-3 md:gap-0">
+              {authorityStats.map((stat, index) => (
+                <article
+                  key={stat.label}
+                  data-authority-card
+                  className="grid grid-cols-[minmax(8.75rem,0.45fr)_1fr] items-end gap-4 border-t border-ink/14 py-4 md:block md:border-r md:px-8 md:py-8 md:first:pl-0 md:last:border-r-0 md:last:pr-0 lg:border-white/18"
+                >
+                  <p className="font-display text-[3.15rem] leading-none tracking-[-0.04em] text-ink min-[390px]:text-[3.45rem] md:text-[5.2rem] lg:text-[6.1rem] lg:text-ivory">
+                    <span
+                      ref={(element) => {
+                        valueRefs.current[index] = element;
+                      }}
+                    >
+                      {stat.value}
+                    </span>
+                  </p>
+                  <p className="pb-1 text-right text-[0.62rem] font-bold uppercase leading-5 tracking-[0.22em] text-ink/58 md:mt-5 md:text-left md:text-[0.76rem] lg:text-ivory/72">
+                    {stat.label}
+                  </p>
+                  {stat.description ? (
+                    <p className="mt-3 max-w-[16rem] text-sm leading-7 text-ink/64 lg:text-ivory/68">
+                      {stat.description}
+                    </p>
+                  ) : null}
+                </article>
+              ))}
+            </div>
+
+            <div
+              aria-hidden="true"
+              className="relative min-h-[18svh] overflow-hidden border-t border-ink/14 lg:hidden"
+            >
+              <div className="absolute inset-x-0 top-8 font-display text-[3.2rem] font-bold uppercase leading-none tracking-[-0.04em] text-ink/[0.045] min-[390px]:text-[3.8rem]">
+                18 years / 200,000+
+              </div>
+              <div className="absolute bottom-2 right-0 h-20 w-20 rounded-full border border-ink/10" />
+            </div>
+          </div>
+        </Container>
+      </div>
+    </section>
   );
 }

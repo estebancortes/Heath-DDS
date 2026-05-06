@@ -50,7 +50,7 @@ export function ContactPage({ intent }: ContactPageProps) {
             </div>
           </div>
 
-          <div className="rounded-[2rem] border border-white/10 bg-[#07090c] px-6 py-6 text-ivory shadow-[0_28px_84px_rgba(8,10,13,0.2)] md:px-8 md:py-8">
+          <div className="rounded-[2rem] border border-white/10 bg-ink px-6 py-6 text-ivory shadow-[0_28px_84px_rgba(8,10,13,0.2)] md:px-8 md:py-8">
             <div className="border-b border-white/10 pb-6">
               <p className="text-[0.62rem] font-semibold uppercase tracking-[0.28em] text-sand">
                 {copy.label}

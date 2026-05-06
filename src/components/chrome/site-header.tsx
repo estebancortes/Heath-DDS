@@ -1,78 +1,67 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { navLinks } from "@/content/home";
+import { createPortal } from "react-dom";
+import { siteNavLinks } from "@/content/site";
 import { cn } from "@/lib/utils";
-import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
-import { LogoMark } from "@/components/ui/logo-mark";
 
-export function SiteHeader() {
+export function SiteHeader({ revealed = true }: { revealed?: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 18);
-
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-
-    return () => window.removeEventListener("scroll", handleScroll);
+    setIsMounted(true);
   }, []);
 
   useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.dataset.menuOpen = menuOpen ? "true" : "false";
     document.body.style.overflow = menuOpen ? "hidden" : "";
 
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
     return () => {
+      delete root.dataset.menuOpen;
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
     };
   }, [menuOpen]);
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 md:px-6">
+      <header
+        className={cn(
+          "fixed inset-x-0 top-0 z-50 px-4 pt-4 transition-[opacity,transform] duration-700 md:px-6",
+          revealed ? "translate-y-0 opacity-100" : "-translate-y-5 opacity-0",
+        )}
+      >
         <Container className="max-w-[90rem] px-0">
-          <div
-            className={cn(
-              "flex items-center justify-between rounded-full border border-white/10 bg-[rgba(8,10,13,0.54)] px-4 py-3 text-ivory backdrop-blur-xl transition-all duration-300 md:px-6",
-              isScrolled && "border-white/14 bg-[rgba(8,10,13,0.76)] shadow-[0_20px_52px_rgba(8,10,13,0.26)]",
-            )}
-          >
-            <Link href="/" aria-label="Heath Hendrickson home">
-              <LogoMark className="text-ivory" />
-            </Link>
-
-            <nav className="hidden items-center gap-6 lg:flex">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="group relative text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-white/70 transition-colors hover:text-white"
-                >
-                  {link.label}
-                  <span className="absolute -bottom-2 left-0 h-px w-full origin-left scale-x-0 bg-bronze transition-transform duration-300 group-hover:scale-x-100" />
-                </Link>
-              ))}
-            </nav>
-
-            <div className="hidden md:block">
-              <ButtonLink
-                href="/contact?intent=training"
-                className="px-5 py-2.5 text-[0.66rem] shadow-[0_16px_40px_rgba(244,239,231,0.12)]"
-              >
-                Apply for Training
-              </ButtonLink>
-            </div>
-
+          <div className="flex items-center justify-between">
             <button
               type="button"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/12 text-white md:hidden"
+              className="inline-flex items-center gap-3 rounded-full border border-white/12 bg-[rgba(8,10,13,0.54)] px-4 py-3 text-white shadow-[0_18px_46px_rgba(8,10,13,0.22)] backdrop-blur-xl transition-colors duration-300 hover:border-white/18"
               aria-expanded={menuOpen}
-              aria-controls="mobile-menu"
+              aria-controls="site-menu"
               aria-label="Toggle navigation"
               onClick={() => setMenuOpen((value) => !value)}
             >
+              <span className="text-[0.68rem] font-semibold uppercase tracking-[0.28em]">
+                {menuOpen ? "Close" : "Menu"}
+              </span>
               <span className="relative block h-3.5 w-5">
                 <span
                   className={cn(
@@ -94,39 +83,65 @@ export function SiteHeader() {
                 />
               </span>
             </button>
+
+            <Link
+              href="/"
+              aria-label="Heath Hendrickson home"
+              className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/12 bg-[rgba(8,10,13,0.54)] text-ivory shadow-[0_18px_46px_rgba(8,10,13,0.22)] backdrop-blur-xl transition-colors duration-300 hover:border-white/18"
+            >
+              <span className="font-display text-[1.08rem] tracking-[0.16em]">HH</span>
+            </Link>
           </div>
         </Container>
       </header>
 
-      <div
-        id="mobile-menu"
-        data-lenis-prevent
-        className={cn(
-          "fixed inset-0 z-40 bg-[rgba(8,10,13,0.94)] px-6 pb-10 pt-28 text-ivory transition-all duration-300 md:hidden",
-          menuOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0",
-        )}
-      >
-        <nav className="mx-auto flex max-w-sm flex-col gap-4">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="rounded-[1.5rem] border border-white/10 px-5 py-4 font-display text-[1.75rem] leading-none shadow-[0_16px_44px_rgba(0,0,0,0.18)]"
-              onClick={() => setMenuOpen(false)}
+      {isMounted
+        ? createPortal(
+            <div
+              className={cn(
+                "pointer-events-none fixed inset-0 z-20",
+                menuOpen && "pointer-events-auto",
+              )}
             >
-              {link.label}
-            </Link>
-          ))}
+              <div
+                className={cn(
+                  "absolute inset-0 bg-[rgba(8,10,13,0.26)] transition-opacity duration-500",
+                  menuOpen ? "opacity-100" : "opacity-0",
+                )}
+                onClick={() => setMenuOpen(false)}
+              />
 
-          <ButtonLink
-            href="/contact?intent=training"
-            className="mt-4 justify-center"
-            onClick={() => setMenuOpen(false)}
-          >
-            Apply for Training
-          </ButtonLink>
-        </nav>
-      </div>
+              <aside
+                id="site-menu"
+                data-lenis-prevent
+                className={cn(
+                  "absolute inset-y-0 left-0 w-[min(78vw,24rem)] overflow-y-auto border-r border-white/10 bg-ink px-6 pb-10 pt-28 text-ivory shadow-[28px_0_64px_rgba(0,0,0,0.28)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                  menuOpen ? "translate-x-0" : "-translate-x-full",
+                )}
+              >
+                <div className="mb-10">
+                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/12 bg-white/[0.04] text-ivory">
+                    <span className="font-display text-[1.08rem] tracking-[0.16em]">HH</span>
+                  </div>
+                </div>
+
+                <nav className="flex flex-col gap-3">
+                  {siteNavLinks.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className="rounded-[1.35rem] border border-white/10 px-5 py-4 font-display text-[1.65rem] leading-none tracking-[-0.03em] text-ivory/90 transition-colors duration-300 hover:border-white/18 hover:text-white"
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </nav>
+              </aside>
+            </div>,
+            document.body,
+          )
+        : null}
     </>
   );
 }

@@ -1,27 +1,17 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
-import { getGsap } from "@/lib/gsap";
 
-const SESSION_KEY = "hh-home-loader-played";
+const BAR_DURATION_MS = 620;
+const EXIT_DELAY_MS = 120;
+const EXIT_DURATION_MS = 800;
 
-export function HomeLoader() {
-  const [shouldRender, setShouldRender] = useState(false);
-  const rootRef = useRef<HTMLDivElement | null>(null);
-  const monogramWrapRef = useRef<HTMLDivElement | null>(null);
-  const monogramRef = useRef<HTMLSpanElement | null>(null);
-  const barWrapRef = useRef<HTMLDivElement | null>(null);
-  const barFillRef = useRef<HTMLDivElement | null>(null);
+export function HomeLoader({ onComplete }: { onComplete?: () => void }) {
+  const [shouldRender, setShouldRender] = useState(true);
+  const [fillBar, setFillBar] = useState(false);
+  const [isExiting, setIsExiting] = useState(false);
   const prefersReducedMotion = usePrefersReducedMotion();
-
-  useEffect(() => {
-    if (prefersReducedMotion) return;
-    if (window.sessionStorage.getItem(SESSION_KEY)) return;
-
-    window.sessionStorage.setItem(SESSION_KEY, "true");
-    setShouldRender(true);
-  }, [prefersReducedMotion]);
 
   useEffect(() => {
     if (!shouldRender) return;
@@ -29,108 +19,92 @@ export function HomeLoader() {
     const previousOverflow = document.documentElement.style.overflow;
     document.documentElement.style.overflow = "hidden";
 
+    const fillFrame = window.requestAnimationFrame(() => {
+      setFillBar(true);
+    });
+
+    const exitDelay = prefersReducedMotion ? 60 : EXIT_DELAY_MS;
+    const fillDuration = prefersReducedMotion ? 280 : BAR_DURATION_MS;
+    const exitDuration = prefersReducedMotion ? 180 : EXIT_DURATION_MS;
+
+    const exitTimer = window.setTimeout(() => {
+      setIsExiting(true);
+    }, fillDuration + exitDelay);
+
+    const completeTimer = window.setTimeout(() => {
+      setShouldRender(false);
+      onComplete?.();
+    }, fillDuration + exitDelay + exitDuration);
+
     return () => {
       document.documentElement.style.overflow = previousOverflow;
+      window.cancelAnimationFrame(fillFrame);
+      window.clearTimeout(exitTimer);
+      window.clearTimeout(completeTimer);
     };
-  }, [shouldRender]);
-
-  useLayoutEffect(() => {
-    let cancelled = false;
-    let cleanup = () => {};
-
-    const init = async () => {
-      const root = rootRef.current;
-      const monogramWrap = monogramWrapRef.current;
-      const monogram = monogramRef.current;
-      const barWrap = barWrapRef.current;
-      const barFill = barFillRef.current;
-
-      if (!shouldRender || !root || !monogramWrap || !monogram || !barWrap || !barFill) return;
-
-      const { gsap } = await getGsap();
-      if (cancelled) return;
-
-      const ctx = gsap.context(() => {
-        gsap.set(root, { autoAlpha: 1, yPercent: 0 });
-        gsap.set(monogramWrap, { autoAlpha: 0, scale: 0.92 });
-        gsap.set(monogram, { autoAlpha: 0, y: 16, letterSpacing: "0.34em" });
-        gsap.set(barWrap, { autoAlpha: 0, y: 8 });
-        gsap.set(barFill, { scaleX: 0, transformOrigin: "left center" });
-
-        gsap
-          .timeline({
-            defaults: { ease: "power3.out" },
-            onComplete: () => {
-              setShouldRender(false);
-            },
-          })
-          .to(barWrap, { autoAlpha: 1, y: 0, duration: 0.18 })
-          .to(barFill, { scaleX: 1, duration: 0.55, ease: "power2.inOut" })
-          .to(barWrap, { autoAlpha: 0, y: -4, duration: 0.18, ease: "power2.out" }, "+=0.02")
-          .to(monogramWrap, { autoAlpha: 1, scale: 1, duration: 0.28, ease: "power2.out" }, "+=0.04")
-          .to(monogram, { autoAlpha: 1, y: 0, letterSpacing: "0.2em", duration: 0.34 }, "<")
-          .to({}, { duration: 0.18 })
-          .to(
-            monogramWrap,
-            {
-              y: -10,
-              autoAlpha: 0.9,
-              duration: 0.18,
-              ease: "power2.in",
-            },
-            "+=0.02",
-          )
-          .to(
-            root,
-            {
-              yPercent: 100,
-              duration: 0.8,
-              ease: "power4.inOut",
-            },
-            "-=0.04",
-          )
-          .to(
-            root,
-            {
-              autoAlpha: 0,
-              duration: 0.08,
-              ease: "none",
-            },
-            "-=0.14",
-          );
-      }, root);
-
-      cleanup = () => ctx.revert();
-    };
-
-    void init();
-
-    return () => {
-      cancelled = true;
-      cleanup();
-    };
-  }, [shouldRender]);
+  }, [onComplete, prefersReducedMotion, shouldRender]);
 
   if (!shouldRender) return null;
 
   return (
     <div
-      ref={rootRef}
-      className="fixed inset-0 z-[80] flex items-center justify-center bg-[#07090c] text-ivory will-change-transform"
+      aria-hidden="true"
+      style={{
+        position: "fixed",
+        inset: 0,
+        zIndex: 80,
+        display: "grid",
+        placeItems: "center",
+        background: "var(--ink)",
+        opacity: isExiting ? 0 : 1,
+        transform: isExiting ? "translate3d(0, 100%, 0)" : "translate3d(0, 0, 0)",
+        transition: prefersReducedMotion
+          ? "opacity 180ms linear"
+          : "transform 800ms cubic-bezier(0.22, 1, 0.36, 1), opacity 80ms linear 660ms",
+      }}
     >
-      <div className="flex flex-col items-center gap-6">
-        <div
-          ref={monogramWrapRef}
-          className="relative flex h-20 w-20 items-center justify-center rounded-full border border-white/10 bg-white/[0.04]"
+      <div
+        style={{
+          display: "grid",
+          justifyItems: "center",
+          rowGap: "2rem",
+        }}
+      >
+        <span
+          style={{
+            display: "block",
+            color: "#f4efe7",
+            fontFamily: "Georgia, 'Times New Roman', serif",
+            fontSize: "clamp(3.25rem, 4vw, 4.9rem)",
+            fontWeight: 600,
+            letterSpacing: "0.18em",
+            lineHeight: 1,
+          }}
         >
-          <div className="absolute inset-2 rounded-full border border-bronze/40" />
-          <span ref={monogramRef} className="font-display text-[1.9rem] tracking-[0.2em] text-white">
-            HH
-          </span>
-        </div>
+          HH
+        </span>
 
-        <div ref={barWrapRef} className="h-px w-40 overflow-hidden bg-white/12">
-          <div ref={barFillRef} className="h-full w-full bg-bronze" />
+        <div
+          style={{
+            width: "13rem",
+            height: "4px",
+            overflow: "hidden",
+            borderRadius: "999px",
+            background: "rgba(244, 239, 231, 0.18)",
+          }}
+        >
+          <div
+            style={{
+              width: "100%",
+              height: "100%",
+              background: "#d6c1a0",
+              transform: fillBar ? "scaleX(1)" : "scaleX(0)",
+              transformOrigin: "left center",
+              transition: `transform ${prefersReducedMotion ? 280 : BAR_DURATION_MS}ms ${
+                prefersReducedMotion ? "linear" : "cubic-bezier(0.32, 0, 0.08, 1)"
+              }`,
+            }}
+          />
         </div>
       </div>
     </div>
